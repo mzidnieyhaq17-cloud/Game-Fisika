@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GEMA FISIKA</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#001f3f,#004d99);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+body::before{
+content:"F = ma   E = mc²   v = s/t   P = F/A   W = F.s";
+position:absolute;
+font-size:40px;
+opacity:.08;
+top:20%;
+left:5%;
+transform:rotate(-15deg);
+}
+
+.container{
+width:420px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(8px);
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 0 20px rgba(0,0,0,.3);
+}
+
+h1{
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+margin:15px 0;
+font-size:16px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:#00bfff;
+color:white;
+font-size:17px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#0099dd;
+}
+
+.option{
+display:block;
+background:white;
+color:black;
+padding:12px;
+margin:10px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.option:hover{
+background:#00bfff;
+color:white;
+}
+
+.hide{
+display:none;
+}
+
+#score{
+font-size:22px;
+margin:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="login">
+
+<h1>⚛ GEMA FISIKA</h1>
+
+<p>Masukkan Nama</p>
+
+<input type="text" id="nama" placeholder="Nama Anda">
+
+<button onclick="mulai()">Mulai Bermain</button>
+
+</div>
+
+<div id="game" class="hide">
+
+<h2 id="judul"></h2>
+
+<p id="soal"></p>
+
+<div id="pilihan"></div>
+
+<p id="nomor"></p>
+
+</div>
+
+<div id="hasil" class="hide">
+
+<h1>🏆 HASIL</h1>
+
+<h2 id="namaHasil"></h2>
+
+<p id="score"></p>
+
+<button onclick="location.reload()">Main Lagi</button>
+
+</div>
+
+</div>
+
+<script>
+
+let soal=[
+{
+q:"Rumus Gaya adalah...",
+a:["F = m × a","P = F/A","v = s/t","W = F.s"],
+b:0
+},
+{
+q:"Simbol Massa adalah...",
+a:["m","F","P","t"],
+b:0
+},
+{
+q:"Satuan Gaya adalah...",
+a:["Newton","Joule","Pascal","Watt"],
+b:0
+},
+{
+q:"Rumus Energi Kinetik...",
+a:["½mv²","mgh","F=s","P=t"],
+b:0
+},
+{
+q:"Simbol Kecepatan...",
+a:["v","m","P","A"],
+b:0
+},
+{
+q:"Satuan Tekanan...",
+a:["Pascal","Newton","Volt","Ampere"],
+b:0
+},
+{
+q:"Rumus Tekanan...",
+a:["P = F/A","F = ma","v=s/t","Q=It"],
+b:0
+},
+{
+q:"Satuan Daya...",
+a:["Watt","Newton","Pascal","Tesla"],
+b:0
+}
+];
+
+let nomor=0;
+let poin=0;
+let pemain="";
+
+function mulai(){
+
+pemain=document.getElementById("nama").value;
+
+if(pemain==""){
+alert("Masukkan nama terlebih dahulu!");
+return;
+}
+
+document.getElementById("login").classList.add("hide");
+document.getElementById("game").classList.remove("hide");
+
+tampil();
+
+}
+
+function tampil(){
+
+if(nomor>=soal.length){
+
+document.getElementById("game").classList.add("hide");
+document.getElementById("hasil").classList.remove("hide");
+
+document.getElementById("namaHasil").innerHTML=pemain;
+
+document.getElementById("score").innerHTML=
+"Total Poin : "+poin+"<br>Benar : "+(poin/10)+" dari "+soal.length;
+
+return;
+}
+
+document.getElementById("judul").innerHTML="Soal "+(nomor+1);
+
+document.getElementById("soal").innerHTML=soal[nomor].q;
+
+document.getElementById("nomor").innerHTML=
+"Poin : "+poin;
+
+let html="";
+
+for(let i=0;i<4;i++){
+
+html+=`<div class="option" onclick="jawab(${i})">${soal[nomor].a[i]}</div>`;
+
+}
+
+document.getElementById("pilihan").innerHTML=html;
+
+}
+
+function jawab(x){
+
+if(x==soal[nomor].b){
+
+poin+=10;
+
+}
+
+nomor++;
+
+tampil();
+
+}
+
+</script>
+
+</body>
+</html>
